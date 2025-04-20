@@ -2,11 +2,15 @@ package com.chen.domain.activity.service.trial.node;
 
 import com.chen.domain.activity.model.entity.MarketProductEntity;
 import com.chen.domain.activity.model.entity.TrialBalanceEntity;
+import com.chen.domain.activity.model.valobj.GroupBuyActivityDiscountVO;
+import com.chen.domain.activity.model.valobj.SkuVo;
 import com.chen.domain.activity.service.trial.AbstractGroupBuyMarketSupport;
 import com.chen.domain.activity.service.trial.factory.DefaultActivityStrategyFactory;
 import com.chen.types.design.framework.tree.StrategyHandler;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
 
 /*
  *
@@ -21,13 +25,28 @@ import org.springframework.stereotype.Service;
 @Service
 public class EndNode extends AbstractGroupBuyMarketSupport
         <MarketProductEntity, DefaultActivityStrategyFactory.DynamicContext, TrialBalanceEntity> {
+
     @Override
-    public TrialBalanceEntity apply(MarketProductEntity request, DefaultActivityStrategyFactory.DynamicContext dynamicContext) throws Exception {
-        return null;
+    protected TrialBalanceEntity doApply(MarketProductEntity requestParameter, DefaultActivityStrategyFactory.DynamicContext dynamicContext) throws Exception {
+        GroupBuyActivityDiscountVO groupBuyActivityDiscountVO = dynamicContext.getGroupBuyActivityDiscountVO();
+        SkuVo skuVo = dynamicContext.getSkuVo();
+
+        return TrialBalanceEntity.builder()
+                .goodsId(skuVo.getGoodsId())
+                .goodsName(skuVo.getGoodsName())
+                .originalPrice(skuVo.getOriginalPrice())
+                .deductionPrice(new BigDecimal("0.00"))
+                .targetCount(groupBuyActivityDiscountVO.getTarget())
+                .startTime(groupBuyActivityDiscountVO.getStartTime())
+                .endTime(groupBuyActivityDiscountVO.getEndTime())
+                .isVisible(false)
+                .isEnable(false)
+                .build();
+
     }
 
     @Override
     public StrategyHandler<MarketProductEntity, DefaultActivityStrategyFactory.DynamicContext, TrialBalanceEntity> get(MarketProductEntity requestParameter, DefaultActivityStrategyFactory.DynamicContext dynamicContext) throws Exception {
-        return null;
+        return defaultStrategyHandler;
     }
 }

@@ -2,6 +2,8 @@ package com.chen.domain.activity.service.trial.factory;
 
 import com.chen.domain.activity.model.entity.MarketProductEntity;
 import com.chen.domain.activity.model.entity.TrialBalanceEntity;
+import com.chen.domain.activity.model.valobj.GroupBuyActivityDiscountVO;
+import com.chen.domain.activity.model.valobj.SkuVo;
 import com.chen.domain.activity.service.trial.node.RootNode;
 import com.chen.types.design.framework.tree.StrategyHandler;
 import lombok.AllArgsConstructor;
@@ -36,6 +38,7 @@ public class DefaultActivityStrategyFactory {
     @AllArgsConstructor
     @NoArgsConstructor
     public static class DynamicContext {
-
+        private GroupBuyActivityDiscountVO groupBuyActivityDiscountVO;
+        private SkuVo skuVo;
     }
 }

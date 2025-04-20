@@ -1,6 +1,10 @@
 package com.chen.domain.activity.service.trial;
 
-import com.chen.types.design.framework.tree.AbstractStrategyRouter;
+import com.chen.domain.activity.adapter.repository.IActivityRepository;
+import com.chen.types.design.framework.tree.AbstractMultiThreadStrategyRouter;
+
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeoutException;
 
 /*
  *
@@ -12,6 +16,14 @@ import com.chen.types.design.framework.tree.AbstractStrategyRouter;
  * @Copyright (c) 2025/4/19, CHINA
  */
 public abstract class AbstractGroupBuyMarketSupport<MarketProductEntity,DynamicContext,TrialBalanceEntity >
-        extends AbstractStrategyRouter<MarketProductEntity,DynamicContext,TrialBalanceEntity > {
+//        extends AbstractStrategyRouter<MarketProductEntity,DynamicContext,TrialBalanceEntity > {
+        extends AbstractMultiThreadStrategyRouter<MarketProductEntity,DynamicContext,TrialBalanceEntity > {
 
+    protected long timeout = 500;
+
+    protected IActivityRepository activityRepository;
+    @Override
+    protected void multiThread(MarketProductEntity requestParameter, DynamicContext dynamicContext) throws ExecutionException, InterruptedException, TimeoutException {
+        //TODO
+    }
 }
