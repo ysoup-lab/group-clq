@@ -16,7 +16,7 @@ thread:
 spring:
   datasource:
     username: root
-    password: 3333
+    password: yangji0804
     url: jdbc:mysql://127.0.0.1:3306/group-buy-market?useUnicode=true&characterEncoding=utf8&autoReconnect=true&zeroDateTimeBehavior=convertToNull&serverTimezone=Asia/Shanghai&useSSL=true
     driver-class-name: com.mysql.cj.jdbc.Driver
   hikari:
