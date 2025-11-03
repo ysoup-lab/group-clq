@@ -21,6 +21,7 @@ public abstract class AbstractGroupBuyMarketSupport<MarketProductEntity,DynamicC
 
     protected long timeout = 500;
 
+    @Resource
     protected IActivityRepository activityRepository;
     @Override
     protected void multiThread(MarketProductEntity requestParameter, DynamicContext dynamicContext) throws ExecutionException, InterruptedException, TimeoutException {
