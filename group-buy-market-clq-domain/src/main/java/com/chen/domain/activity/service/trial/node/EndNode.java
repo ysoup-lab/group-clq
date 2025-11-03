@@ -29,13 +29,14 @@ public class EndNode extends AbstractGroupBuyMarketSupport
     @Override
     protected TrialBalanceEntity doApply(MarketProductEntity requestParameter, DefaultActivityStrategyFactory.DynamicContext dynamicContext) throws Exception {
         GroupBuyActivityDiscountVO groupBuyActivityDiscountVO = dynamicContext.getGroupBuyActivityDiscountVO();
-        SkuVo skuVo = dynamicContext.getSkuVo();
+        SkuVo skuVo = dynamicContext.getSkuVO();
+        BigDecimal dp = dynamicContext.getDeductionPrice();
 
         return TrialBalanceEntity.builder()
                 .goodsId(skuVo.getGoodsId())
                 .goodsName(skuVo.getGoodsName())
                 .originalPrice(skuVo.getOriginalPrice())
-                .deductionPrice(new BigDecimal("0.00"))
+                .deductionPrice(dp)
                 .targetCount(groupBuyActivityDiscountVO.getTarget())
                 .startTime(groupBuyActivityDiscountVO.getStartTime())
                 .endTime(groupBuyActivityDiscountVO.getEndTime())

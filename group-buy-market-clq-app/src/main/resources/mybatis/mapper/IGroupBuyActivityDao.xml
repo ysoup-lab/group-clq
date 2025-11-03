@@ -26,7 +26,9 @@
     <select id="queryGroupBuyActivityList" resultMap="dataMap">
         select * from group_buy_activity
     </select>
-    <select id="queryValidGroupBuyActivity" parameterType="cn.bugstack.infrastructure.dao.po.GroupBuyActivity" resultMap="dataMap">
+
+    <select id="queryValidGroupBuyActivity" parameterType="com.chen.infrastructure.dao.po.GroupBuyActivity"
+            resultMap="dataMap">
         select
             activity_id, activity_name, source, channel, goods_id,
             discount_id, group_type, take_limit_count, target, valid_time,
